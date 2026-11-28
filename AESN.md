@@ -9,7 +9,7 @@ layout: default
 
 <!-- UTFR -->
   <!-- data-skills: skills used here without a colour square -->
-  <div data-skills="C/C++, ROS2, RViz/Gazebo, Linux, AI/ML" style="
+  <div data-skills="C/C++, ROS2, RViz/Gazebo, Linux, AI/ML, MPPI/MPC" style="
     display: flex;
     border-radius: 8px;
     overflow: hidden;
@@ -219,9 +219,8 @@ layout: default
           
 
           <div style="display: flex; gap: 2px; padding-bottom: 16px; margin-top: auto;align-items: center; padding-left:10px">
-            <div title="Personal Project" style="width: 12px; height: 12px; background-color: #ff4d4d; border-radius: 2px; flex-shrink: 0;"></div>
-            <div title="AI/ML" style="width: 12px; height: 12px; background-color: #f77626; border-radius: 2px; flex-shrink: 0;"></div>
-            <div title="MacOS" style="width: 12px; height: 12px; background-color: #f36f6f; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="Personal Project" style="width: 12px; height: 12px; background-color: #fc4343; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="AI/ML" style="width: 12px; height: 12px; background-color: #322bb6; border-radius: 2px; flex-shrink: 0;"></div>
           </div>
         <!-- </div> -->
       </div>
@@ -296,19 +295,14 @@ layout: default
           A 2 DoF pan-tilt face tracking camera with OpenCV vision, a ROS2 architecture and tuned PID loops for precise, real-time motion control.
         </h5>
         <div style="display: flex; gap: 2px; padding-bottom: 16px; margin-top: auto;align-items: center; padding-left:10px">
-  <div title="Personal Project" style="width: 12px; height: 12px; background-color: #ff4d4d; border-radius: 2px; flex-shrink: 0;"></div>
-  
-  <div title="Fusion" style="width: 12px; height: 12px; background-color: rgb(217, 237, 37); border-radius: 2px; flex-shrink: 0;"></div>
-
-  <div title="SPI" style="width: 12px; height: 12px; background-color:rgb(84, 126, 72); border-radius: 2px;"></div>
-  
-  <div title="ROS2" style="width: 12px; height: 12px; background-color:#075fb1; border-radius: 2px;"></div>
-  
-  <div title="Python" style="width: 12px; height: 12px; background-color: #bf91ee; border-radius: 2px; flex-shrink: 0;"></div>
-  
-  <div title="OpenCV" style="width: 12px; height: 12px; background-color: #a261e2; border-radius: 2px; flex-shrink: 0;"></div>
-  
-  <div title="Linux" style="width: 12px; height: 12px; background-color: #ef8686; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="Personal Project" style="width: 12px; height: 12px; background-color: #fc4343; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="Fusion" style="width: 12px; height: 12px; background-color: #b9cc1c; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="SPI" style="width: 12px; height: 12px; background-color: #2a8a45; border-radius: 2px;"></div>
+          <div title="PID" style="width: 12px; height: 12px; background-color: #2b9fb6; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="ROS2" style="width: 12px; height: 12px; background-color: #2b77b6; border-radius: 2px;"></div>
+          <div title="OpenCV" style="width: 12px; height: 12px; background-color: #8a49d4; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="Python" style="width: 12px; height: 12px; background-color: #bf91ee; border-radius: 2px; flex-shrink: 0;"></div>
+          <div title="Linux" style="width: 12px; height: 12px; background-color: #ef8686; border-radius: 2px; flex-shrink: 0;"></div>
 </div>
         <!-- <div style="display: flex; flex-wrap: wrap; margin-top: 15px;"> -->
       
@@ -386,17 +380,11 @@ layout: default
         
         
         <div style="display: flex; gap: 2px; padding-bottom: 16px; margin-top: auto;align-items: center; padding-left:10px">
-          <div title="Personal Project" style="width: 12px; height: 12px; background-color: #ff4d4d; border-radius: 2px;"></div>
-          <div title="Altium" style="width: 12px; height: 12px; background-color:rgb(235, 203, 22); border-radius: 2px;">
-          </div>
-          <div title="Fusion" style="width: 12px; height: 12px; background-color:rgb(217, 237, 37); border-radius: 2px;">
-          </div>
-          
-
-          <div title="USB" style="width: 12px; height: 12px; background-color:rgb(70, 184, 35); border-radius: 2px;"></div>
-
-          <div title="STM32" style="width: 12px; height: 12px; background-color: #007bff; border-radius: 2px;"></div>
-
+          <div title="Personal Project" style="width: 12px; height: 12px; background-color: #fc4343; border-radius: 2px;"></div>
+          <div title="Altium" style="width: 12px; height: 12px; background-color: #f2c919; border-radius: 2px;"></div>
+          <div title="Fusion" style="width: 12px; height: 12px; background-color: #b9cc1c; border-radius: 2px;"></div>
+          <div title="USB" style="width: 12px; height: 12px; background-color: #44a032; border-radius: 2px;"></div>
+          <div title="STM32" style="width: 12px; height: 12px; background-color: #1f8f6c; border-radius: 2px;"></div>
           <div title="C" style="width: 12px; height: 12px; background-color: #e2accd; border-radius: 2px;"></div>
         </div>
       </div>
@@ -471,15 +459,11 @@ layout: default
           My own custom four-layer PCB business card.
         </h5>
         <div style="display: flex; gap: 2px; padding-bottom: 16px; margin-top: auto;align-items: center; padding-left:10px">
-          <div title="Personal Project" style="width: 12px; height: 12px; background-color: #ff4d4d; border-radius: 2px;"></div>
-
-          <div title="Altium" style="width: 12px; height: 12px; background-color:rgb(235, 203, 22); border-radius: 2px;">
-          
-          </div>
-          <div title="UART" style="width: 12px; height: 12px; background-color:rgb(165, 226, 65); border-radius: 2px;"></div>
-          <div title="SPI" style="width: 12px; height: 12px; background-color:rgb(84, 126, 72); border-radius: 2px;"></div>
-          
-          <div title="STM32" style="width: 12px; height: 12px; background-color: #007bff; border-radius: 2px;"></div>
+          <div title="Personal Project" style="width: 12px; height: 12px; background-color: #fc4343; border-radius: 2px;"></div>
+          <div title="Altium" style="width: 12px; height: 12px; background-color: #f2c919; border-radius: 2px;"></div>
+          <div title="UART" style="width: 12px; height: 12px; background-color: #7cb526; border-radius: 2px;"></div>
+          <div title="SPI" style="width: 12px; height: 12px; background-color: #2a8a45; border-radius: 2px;"></div>
+          <div title="STM32" style="width: 12px; height: 12px; background-color: #1f8f6c; border-radius: 2px;"></div>
 
         </div>
       </div>

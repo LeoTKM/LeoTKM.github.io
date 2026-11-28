@@ -80,13 +80,13 @@
           /* header is position: fixed, so let it scroll on short screens */
           header { max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
           /* same width as the nav buttons (65% + padding + border) so the wheel sits centred under them */
-          .skill-wheel { width: calc(65% + 26px); max-width: 230px; margin-top: 36px; }
-          .skill-wheel svg { display: block; width: 88%; height: auto; margin: 0 auto; overflow: visible; }
+          .skill-wheel { width: calc(65% + 26px); max-width: 230px; margin-top: 60px; }
+          .skill-wheel svg { display: block; width: 96%; height: auto; margin: 0 auto; overflow: visible; }
           section > div > div { transition: opacity .2s ease; }
           section > div > div.skill-faded { opacity: .2; }
           /* each slice slides outward along its own angle (--dx/--dy set in the script) */
-          .skill-wheel path { cursor: pointer; transition: transform .18s ease; }
-          .skill-wheel path:hover { transform: translate(var(--dx), var(--dy)); }
+          .skill-wheel .piece { cursor: pointer; transition: transform .18s ease; }
+          .skill-wheel .piece:hover { transform: translate(var(--dx), var(--dy)); }
           section > div > div.skill-target { animation: skill-flash 1.2s ease; }
           @keyframes skill-flash { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 4px var(--flash); } }
           .skill-wheel .wheel-name { font-size: 12px; font-weight: 600; fill: #444; }
@@ -104,21 +104,21 @@
           // [name, group, colour, other names the same skill uses on the cards]
           var skills = [
             ["Personal Project", "Project type", "#fc4343", []],
-            ["Altium", "Hardware", "rgb(255, 227, 44)", []],
-            ["Fusion", "Hardware", "rgb(217, 237, 37)", []],
-            ["UART", "Hardware", "rgb(165, 226, 65)", []],
-            ["USB", "Hardware", "rgb(70, 184, 35)", []],
-            ["NMEA", "Hardware", "rgb(83, 143, 66)", []],
-            ["I2C/SPI", "Hardware", "rgb(84, 126, 72)", ["SPI", "I2C"]],
-            ["STM32/Pi", "Hardware", "#007bff", ["STM32", "Pi"]],
-            ["ROS2", "Robotics", "#075fb1", []],
-            ["RViz/Gazebo", "Robotics", "#244176", ["RViz", "Gazebo"]],
-            ["OpenCV", "Robotics", "#a261e2", []],
+            ["Altium", "Hardware", "#f2c919", []],
+            ["Fusion", "Hardware", "#b9cc1c", []],
+            ["UART", "Hardware", "#7cb526", []],
+            ["USB", "Hardware", "#44a032", []],
+            ["I2C/SPI", "Hardware", "#2a8a45", ["SPI", "I2C"]],
+            ["STM32/Pi", "Hardware", "#1f8f6c", ["STM32", "Pi"]],
+            ["MPPI/MPC", "Controls", "#2bb6ac", ["MPPI", "MPC"]],
+            ["PID", "Controls", "#2b9fb6", []],
+            ["ROS2", "Robotics", "#2b77b6", []],
+            ["RViz/Gazebo", "Robotics", "#2b50b6", ["RViz", "Gazebo"]],
+            ["AI/ML", "Robotics", "#322bb6", []],
+            ["OpenCV", "Robotics", "#8a49d4", []],
             ["Python", "Languages", "#bf91ee", []],
             ["C/C++", "Languages", "#e2accd", ["C", "C++"]],
-            ["Linux", "OS", "#ef8686", []],
-            ["MacOS", "OS", "#f36f6f", ["macOS"]],
-            ["AI/ML", "Robotics", "#f77626", []]
+            ["Linux", "OS", "#ef8686", []]
           ];
           var svg = document.getElementById("skill-wheel");
           var nameEl = document.getElementById("wheel-name");
@@ -148,17 +148,45 @@
               card.classList.toggle("skill-faded", !has);
             });
           }
-          var R = 88, r = 54, POP = 7, gap = 0.025, n = skills.length;
+          // SHAPE: "tiles" = square frame of 16 rounded tiles, "wheel" = the round version
+          var SHAPE = "tiles";
+          var POP = 7, n = skills.length;
+          // tile positions around a 5x5 border, clockwise from the top-middle
+          var cells = [];
+          for (var k = 0; k < 5; k++) cells.push([k, 0]);
+          for (k = 1; k < 5; k++) cells.push([4, k]);
+          for (k = 3; k >= 0; k--) cells.push([k, 4]);
+          for (k = 3; k >= 1; k--) cells.push([0, k]);
+          cells = cells.slice(2).concat(cells.slice(0, 2));
           function pt(rad, a) { return (rad * Math.sin(a)).toFixed(2) + " " + (-rad * Math.cos(a)).toFixed(2); }
+          function makePiece(i) {
+            var p, mx, my;
+            if (SHAPE === "tiles") {
+              var size = 34, tgap = 4, start = -(5 * size + 4 * tgap) / 2;
+              var x = start + cells[i][0] * (size + tgap), y = start + cells[i][1] * (size + tgap);
+              p = document.createElementNS(NS, "rect");
+              p.setAttribute("x", x); p.setAttribute("y", y);
+              p.setAttribute("width", size); p.setAttribute("height", size); p.setAttribute("rx", 6);
+              // slide straight out from the side the tile sits on (corners go out diagonally)
+              mx = cells[i][0] === 0 ? -1 : (cells[i][0] === 4 ? 1 : 0);
+              my = cells[i][1] === 0 ? -1 : (cells[i][1] === 4 ? 1 : 0);
+            } else {
+              var R = 88, r = 54, gap = 0.025;
+              var a0 = (i / n) * 2 * Math.PI + gap, a1 = ((i + 1) / n) * 2 * Math.PI - gap, mid = (a0 + a1) / 2;
+              p = document.createElementNS(NS, "path");
+              p.setAttribute("d", "M" + pt(R, a0) + " A" + R + " " + R + " 0 0 1 " + pt(R, a1) +
+                " L" + pt(r, a1) + " A" + r + " " + r + " 0 0 0 " + pt(r, a0) + " Z");
+              mx = Math.sin(mid); my = -Math.cos(mid);
+            }
+            var len = Math.hypot(mx, my) || 1;
+            p.setAttribute("class", "piece");
+            p.style.setProperty("--dx", (POP * mx / len).toFixed(2) + "px");
+            p.style.setProperty("--dy", (POP * my / len).toFixed(2) + "px");
+            return p;
+          }
           skills.forEach(function (s, i) {
-            var a0 = (i / n) * 2 * Math.PI + gap, a1 = ((i + 1) / n) * 2 * Math.PI - gap;
-            var p = document.createElementNS(NS, "path");
-            p.setAttribute("d", "M" + pt(R, a0) + " A" + R + " " + R + " 0 0 1 " + pt(R, a1) +
-              " L" + pt(r, a1) + " A" + r + " " + r + " 0 0 0 " + pt(r, a0) + " Z");
+            var p = makePiece(i);
             p.setAttribute("fill", s[2]);
-            var mid = (a0 + a1) / 2;
-            p.style.setProperty("--dx", (POP * Math.sin(mid)).toFixed(2) + "px");
-            p.style.setProperty("--dy", (-POP * Math.cos(mid)).toFixed(2) + "px");
             var t = document.createElementNS(NS, "title"); t.textContent = s[0]; p.appendChild(t);
             var names = [s[0]].concat(s[3]), next = 0;
             p.addEventListener("mouseenter", function () {
@@ -202,9 +230,9 @@
           <a href="{{ site.github.owner_url }}">
             <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub" style="width: 30px;">
           </a>
-          <!-- <a href="https://www.linkedin.com/in/leo-wang-09833128a/">
+          <a href="https://www.linkedin.com/in/leo-wang-09833128a/">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" style="width: 30px; margin-left: 6px;">
-          </a> -->
+          </a>
         </p>
         {% endif %}
       </footer>
