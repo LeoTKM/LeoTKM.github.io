@@ -8,7 +8,8 @@ layout: default
 
 
 <!-- UTFR -->
-  <div style="
+  <!-- data-skills: skills used here without a colour square -->
+  <div data-skills="C/C++, ROS2, RViz/Gazebo, Linux, AI/ML" style="
     display: flex;
     border-radius: 8px;
     overflow: hidden;
@@ -52,6 +53,9 @@ layout: default
             <h6 style="margin: 0">In Progress</h6>
           </div> -->
         </div>
+        <div style="display: flex; gap: 2px; padding-bottom: 16px; margin-top: auto;align-items: center; padding-left:10px">
+            <img src="/assets/img/UTFR/UTFRLogo.png" alt="UTFR" style="width: 30px; display: block;">
+          </div>
           
       </div>
     </a>
@@ -87,7 +91,8 @@ layout: default
 
 
 <!-- RVL Lab -->
-  <div style="
+  <!-- data-skills: skills used here without a colour square -->
+  <div data-skills="Linux, Python, OpenCV, ROS2, Fusion, AI/ML" style="
     display: flex;
     border-radius: 8px;
     overflow: hidden;
@@ -214,6 +219,7 @@ layout: default
           
 
           <div style="display: flex; gap: 2px; padding-bottom: 16px; margin-top: auto;align-items: center; padding-left:10px">
+            <div title="Personal Project" style="width: 12px; height: 12px; background-color: #ff4d4d; border-radius: 2px; flex-shrink: 0;"></div>
             <div title="AI/ML" style="width: 12px; height: 12px; background-color: #f77626; border-radius: 2px; flex-shrink: 0;"></div>
             <div title="MacOS" style="width: 12px; height: 12px; background-color: #f36f6f; border-radius: 2px; flex-shrink: 0;"></div>
           </div>

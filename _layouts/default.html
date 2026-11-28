@@ -73,6 +73,115 @@
           border-color: rgba(213, 213, 213, 0.5);
         "><h3>School</h3></a>
 
+        {% if page.url contains "AESN" %}
+        <style>
+          /* header is position: fixed, so let it scroll on short screens */
+          header { max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
+          /* same width as the nav buttons (65% + padding + border) so the wheel sits centred under them */
+          .skill-wheel { width: calc(65% + 26px); max-width: 230px; margin-top: 36px; }
+          .skill-wheel svg { display: block; width: 88%; height: auto; margin: 0 auto; overflow: visible; }
+          section > div > div { transition: opacity .2s ease; }
+          section > div > div.skill-faded { opacity: .2; }
+          /* each slice slides outward along its own angle (--dx/--dy set in the script) */
+          .skill-wheel path { cursor: pointer; transition: transform .18s ease; }
+          .skill-wheel path:hover { transform: translate(var(--dx), var(--dy)); }
+          section > div > div.skill-target { animation: skill-flash 1.2s ease; }
+          @keyframes skill-flash { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 4px var(--flash); } }
+          .skill-wheel .wheel-name { font-size: 12px; font-weight: 600; fill: #444; }
+          .skill-wheel .wheel-group { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; fill: #999; }
+        </style>
+        <div class="skill-wheel">
+          <svg id="skill-wheel" viewBox="-100 -100 200 200" role="img" aria-label="Skill colour key">
+            <text class="wheel-group" id="wheel-group" text-anchor="middle" y="-12">hover a colour</text>
+            <text class="wheel-name" id="wheel-name" text-anchor="middle" y="5">Skills</text>
+            <text class="wheel-group" id="wheel-count" text-anchor="middle" y="20"></text>
+          </svg>
+        </div>
+        <script>
+        (function () {
+          // [name, group, colour, other names the same skill uses on the cards]
+          var skills = [
+            ["Personal Project", "Project type", "#fc4343", []],
+            ["Altium", "Hardware", "rgb(255, 227, 44)", []],
+            ["Fusion", "Hardware", "rgb(217, 237, 37)", []],
+            ["UART", "Hardware", "rgb(165, 226, 65)", []],
+            ["USB", "Hardware", "rgb(70, 184, 35)", []],
+            ["NMEA", "Hardware", "rgb(83, 143, 66)", []],
+            ["I2C/SPI", "Hardware", "rgb(84, 126, 72)", ["SPI", "I2C"]],
+            ["STM32/Pi", "Hardware", "#007bff", ["STM32", "Pi"]],
+            ["ROS2", "Robotics", "#075fb1", []],
+            ["RViz/Gazebo", "Robotics", "#244176", ["RViz", "Gazebo"]],
+            ["OpenCV", "Robotics", "#a261e2", []],
+            ["Python", "Languages", "#bf91ee", []],
+            ["C/C++", "Languages", "#e2accd", ["C", "C++"]],
+            ["Linux", "OS", "#ef8686", []],
+            ["MacOS", "OS", "#f36f6f", ["macOS"]],
+            ["AI/ML", "Robotics", "#f77626", []]
+          ];
+          var svg = document.getElementById("skill-wheel");
+          var nameEl = document.getElementById("wheel-name");
+          var groupEl = document.getElementById("wheel-group");
+          var countEl = document.getElementById("wheel-count");
+          var NS = "http://www.w3.org/2000/svg";
+          // Each experience card lists its skills as titled colour squares,
+          // plus an optional data-skills="A, B" for skills without a square.
+          // (looked up on hover, because this script runs before the cards exist)
+          function getCards() {
+            var wrap = document.querySelector("section > div");
+            return wrap ? Array.prototype.filter.call(wrap.children, function (el) { return el.tagName === "DIV"; }) : [];
+          }
+          function cardSkills(card) {
+            var list = Array.prototype.map.call(card.querySelectorAll("[title]"), function (el) { return el.getAttribute("title"); });
+            (card.getAttribute("data-skills") || "").split(",").forEach(function (x) { if (x.trim()) list.push(x.trim()); });
+            return list;
+          }
+          function matching(names) {
+            return getCards().filter(function (card) {
+              return cardSkills(card).some(function (t) { return names.indexOf(t) !== -1; });
+            });
+          }
+          function fade(names) {
+            getCards().forEach(function (card) {
+              var has = !names || cardSkills(card).some(function (t) { return names.indexOf(t) !== -1; });
+              card.classList.toggle("skill-faded", !has);
+            });
+          }
+          var R = 88, r = 54, POP = 7, gap = 0.025, n = skills.length;
+          function pt(rad, a) { return (rad * Math.sin(a)).toFixed(2) + " " + (-rad * Math.cos(a)).toFixed(2); }
+          skills.forEach(function (s, i) {
+            var a0 = (i / n) * 2 * Math.PI + gap, a1 = ((i + 1) / n) * 2 * Math.PI - gap;
+            var p = document.createElementNS(NS, "path");
+            p.setAttribute("d", "M" + pt(R, a0) + " A" + R + " " + R + " 0 0 1 " + pt(R, a1) +
+              " L" + pt(r, a1) + " A" + r + " " + r + " 0 0 0 " + pt(r, a0) + " Z");
+            p.setAttribute("fill", s[2]);
+            var mid = (a0 + a1) / 2;
+            p.style.setProperty("--dx", (POP * Math.sin(mid)).toFixed(2) + "px");
+            p.style.setProperty("--dy", (-POP * Math.cos(mid)).toFixed(2) + "px");
+            var t = document.createElementNS(NS, "title"); t.textContent = s[0]; p.appendChild(t);
+            var names = [s[0]].concat(s[3]), next = 0;
+            p.addEventListener("mouseenter", function () {
+              var n = matching(names).length;
+              nameEl.textContent = s[0];
+              groupEl.textContent = s[1];
+              countEl.textContent = n ? n + (n === 1 ? " project" : " projects") : "none yet";
+              fade(names);
+            });
+            // click jumps to the matching cards one at a time
+            p.addEventListener("click", function () {
+              var hits = matching(names);
+              if (!hits.length) return;
+              var card = hits[next % hits.length]; next++;
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+              card.style.setProperty("--flash", s[2]);
+              card.classList.remove("skill-target"); void card.offsetWidth; card.classList.add("skill-target");
+            });
+            p.addEventListener("mouseleave", function () { nameEl.textContent = "Skills"; groupEl.textContent = "hover a colour"; countEl.textContent = ""; fade(null); });
+            svg.insertBefore(p, svg.firstChild);
+          });
+        })();
+        </script>
+        {% endif %}
+
         <p>{{ site.description | default: site.github.project_tagline }}</p>
       </header>
     
@@ -100,119 +209,7 @@
 
     </div>
 
-    {% if page.url contains "AESN" %}
-    <!-- <section>/ -->
-    <aside class="right-section" style="
-      width: 150px;
-      margin-left: 10px;
-      position: sticky;
-      align-self: flex-start;
-      top: 70px;
-    ">
-    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px; padding-left: 10px; font-family: sans-serif;">
-      
-      
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="Personal Project" style="width: 12px; height: 12px; background-color: #fc4343; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">Personal Project</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="MATLAB" style="width: 12px; height: 12px; background-color: #f77626; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">AI/ML</h5>
-      </div>
-
-      <!-- <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="MATLAB" style="width: 12px; height: 12px; background-color: #ffa724; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">VLA/HIL</h5> -->
-      <!-- </div> -->
-    
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="Altium" style="width: 12px; height: 12px; background-color: rgb(255, 227, 44); border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">Altium</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="Fusion" style="width: 12px; height: 12px; background-color: rgb(217, 237, 37); border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">Fusion</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="UART" style="width: 12px; height: 12px; background-color: rgb(165, 226, 65); border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">UART</h5>
-      </div>
-    
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="USB" style="width: 12px; height: 12px; background-color: rgb(70, 184, 35); border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">USB</h5>
-      </div>
-      
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="NMEA" style="width: 12px; height: 12px; background-color: rgb(83, 143, 66); border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">NMEA</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="SPI" style="width: 12px; height: 12px; background-color: rgb(84, 126, 72); border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">I2C/SPI</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="STM32" style="width: 12px; height: 12px; background-color: #007bff; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">STM32/Pi</h5>
-      </div>
-      
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="ROS2" style="width: 12px; height: 12px; background-color: #075fb1; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">ROS2</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="ROS2" style="width: 12px; height: 12px; background-color: #244176; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">RViz/Gazebo</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="C/C++" style="width: 12px; height: 12px; background-color: #e2accd; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">C/C++</h5>
-      </div>
-
-      <!-- <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="FreeRTOS" style="width: 12px; height: 12px; background-color: #bf91ee; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">FreeRTOS</h5>
-      </div> -->
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="Python" style="width: 12px; height: 12px; background-color: #bf91ee; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">Python</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="OpenCV" style="width: 12px; height: 12px; background-color: #a261e2; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">OpenCV</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="Linux" style="width: 12px; height: 12px; background-color: #ef8686; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">Linux</h5>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div title="Linux" style="width: 12px; height: 12px; background-color: #f36f6f; border-radius: 2px; flex-shrink: 0;"></div>
-        <h5 style="margin: 0; line-height: 1;">MacOS</h5>
-      </div>
-      
-    
-    </div>
-
-    
-
-    </aside>
-  <!-- </section> -->
-  {% else %}
-  <div style="width: 150px; margin-left: 10px; flex-shrink: 0;"></div>
-
-    {% endif %}
+    <div style="width: 150px; margin-left: 10px; flex-shrink: 0;"></div>
 
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
   </body>
