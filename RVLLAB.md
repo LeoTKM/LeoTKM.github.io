@@ -11,7 +11,7 @@ layout: default
 <div style="margin-bottom:10px"></div>
 <div style="margin-top:20px; margin-bottom:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/RVL_Experience.png" alt="RVL experience" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/RVL_Experience.png" alt="RVL experience" style="width: 100%; border-radius: 10px;">
     </figure>
 </div>
 
@@ -39,7 +39,7 @@ Designed to teleoperate a pair of Flexiv Rizon 4S arms.
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/CoinFT.png" alt="TrackerSchematic" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/CoinFT.png" alt="TrackerSchematic" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 0px; color: #666;">Figure 1: Left: During fabrication. Right: Calibration setup</figcaption>
     </figure>
 </div>
@@ -59,7 +59,7 @@ Flexiv Rizon arms use native grippers known as Grav. The finger structure of Gra
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/UMI_two.jpg" alt="TrackerSchematic" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/UMI_two.jpg" alt="TrackerSchematic" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 0px; color: #666;">Figure 2: Custom UMI-style gripper</figcaption>
     </figure>
 </div>
@@ -69,7 +69,7 @@ Flexiv Rizon arms use native grippers known as Grav. The finger structure of Gra
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <video style="border-radius: 10px; width: 540px" controls>
+        <video style="border-radius: 10px; width: 100%" controls>
         <source src="/assets/img/RVL/CustomGripper.mp4" type="video/mp4">
         Your browser does not support the video tag.
         </video>
@@ -83,7 +83,7 @@ Flexiv Rizon arms use native grippers known as Grav. The finger structure of Gra
 Managed the procurement of $1,500+ in lab equipment.
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/HardwareSourcing.png" alt="TrackerSchematic" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/HardwareSourcing.png" alt="TrackerSchematic" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 0px; color: #666;">Figure 1: Purchase</figcaption>
     </figure>
 </div> -->

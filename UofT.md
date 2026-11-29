@@ -12,19 +12,19 @@ cGPA: 3.90 / 4.00
 <div style="margin-top:20px"></div>
 
 <!-- CSC373 -->
-<div style="width: 480px; background: #f7f7f7; border-radius: 8px; padding: 20px;">
+<div style="width: 100%; box-sizing: border-box; background: #f7f7f7; border-radius: 8px; padding: 20px;">
 <h3>CSC373 Algorithm Design, Analysis & Complexity</h3>
 </div>
 <div style="margin-top:20px"></div>
 
 <!-- CSC311 -->
-<div style="width: 480px; background: #f7f7f7; border-radius: 8px; padding: 20px;">
+<div style="width: 100%; box-sizing: border-box; background: #f7f7f7; border-radius: 8px; padding: 20px;">
 <h3>CSC311 Introduction to Machine Learning</h3>
 </div>
 <div style="margin-top:20px"></div>
 
 
-<div style="width: 480px; background: #f7f7f7; border-radius: 8px; padding: 20px;">
+<div style="width: 100%; box-sizing: border-box; background: #f7f7f7; border-radius: 8px; padding: 20px;">
 <!-- <div style="width: 280px">
   <a href="#" style="display: block; background-image: linear-gradient(to right, #f0f0f0 0%, #f0f0f0 100%, rgb(145, 234, 144) 100%); padding: 8px 1px; border-radius: 8px; color: inherit; text-decoration: none; text-align: center; font-weight: 600;">
     CSC258 Computer Organization
@@ -34,7 +34,7 @@ cGPA: 3.90 / 4.00
 <div style="display: flex; gap: 20px; align-items: stretch; justify-content: center;">
     <div style="margin-top:10px; text-align: center;">
         <figure style="margin: 0;">
-            <video style="width: 480px; border-radius: 10px; object-fit: cover;" controls muted>  
+            <video style="width: 100%; border-radius: 10px; object-fit: cover;" controls muted>  
                 <source src="/assets/img/CSC258Project.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
@@ -45,7 +45,7 @@ cGPA: 3.90 / 4.00
 </div>
 
 <div style="margin-top:20px"></div>
-<div style="width: 480px; background: #f7f7f7; border-radius: 8px; padding: 20px;">
+<div style="width: 100%; box-sizing: border-box; background: #f7f7f7; border-radius: 8px; padding: 20px;">
 <!-- <div style="width: 280px">
   <a href="#" style="display: block; background-image: linear-gradient(to right, #f0f0f0 0%, #f0f0f0 100%, rgb(145, 234, 144) 100%); padding: 8px 1px; border-radius: 8px; color: inherit; text-decoration: none; text-align: center; font-weight: 600;">
     PHY254 Classical Mechanics
@@ -57,13 +57,13 @@ Studied the behaviour of classical mechanical oscillators in linear, damped, and
 <div style="margin-top:10px"></div>
 <div style="margin-top:0px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/Solution-3-masses.jpg" alt="TrackerSchematic" style="width: 450px; border-radius: 10px;">
+        <img src="/assets/img/Solution-3-masses.jpg" alt="TrackerSchematic" style="width: 94%; border-radius: 10px;">
     </figure>
 </div>
 
 <div style="margin-top:10px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/CoupledOscillation.jpg" alt="TrackerSchematic" style="width: 450px; border-radius: 10px;">
+        <img src="/assets/img/CoupledOscillation.jpg" alt="TrackerSchematic" style="width: 94%; border-radius: 10px;">
         <figcaption style="margin-top: 0px; color: #666;">Figure 2: Solution to a 3 mass 4 spring coupled system</figcaption>
     </figure>
 </div>
@@ -71,13 +71,13 @@ Studied the behaviour of classical mechanical oscillators in linear, damped, and
 </div>
 
 <div style="margin-top:20px"></div>
-<div style="width: 480px; background: #f7f7f7; border-radius: 8px; padding: 20px;">
+<div style="width: 100%; box-sizing: border-box; background: #f7f7f7; border-radius: 8px; padding: 20px;">
 
 <h3>MAT235 Multivariable Calculus</h3>
 
 </div>
 <div style="margin-top:20px"></div>
-<div style="width: 480px; background: #f7f7f7; border-radius: 8px; padding: 20px;">
+<div style="width: 100%; box-sizing: border-box; background: #f7f7f7; border-radius: 8px; padding: 20px;">
 
 <h3>PHY224 Practical Physics</h3>
 </div>

@@ -23,7 +23,7 @@ layout: default
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <video style="border-radius: 10px; width: 540px" controls>
+        <video style="border-radius: 10px; width: 100%" controls>
         <source src="/assets/img/demo.mp4" type="video/mp4">
         Your browser does not support the video tag.
         </video>

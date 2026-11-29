@@ -17,7 +17,7 @@ layout: default
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/CoinFT.png" alt="TrackerSchematic" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/CoinFT.png" alt="TrackerSchematic" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 0px; color: #666;">Figure 1: Left: During fabrication. Right: Calibration setup</figcaption>
     </figure>
 </div>
@@ -36,16 +36,13 @@ So, I trained a MLP on the 12 sensor inputs (capacitance) using the reference se
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/CoinFT_trained.PNG" alt="TrackerSchematic" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/CoinFT_trained.PNG" alt="TrackerSchematic" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 0px; color: #666;">Figure 2: Evaluation on the test set</figcaption>
     </figure>
 </div>
 <div style="margin-top:20px"></div>
 As you can see, the model is performing quite well. However, there are still some improvements that could be made, such as reducing the Bota sensor’s output rate to get smoother reference readings (currently, the Bota sensor outputs at 500 Hz and the CoinFT sensor outputs at around 70 Hz)
 
-<div style="margin-top:10px"></div>
-A little visualization of what happens inside the network when I press on the sensor, pretty cool!
-{% include coinft-demo.html %}
 
 <div style="margin-top:20px"></div>
 [Back](./RVLLAB)

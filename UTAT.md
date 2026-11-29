@@ -74,7 +74,7 @@ The current drone experiences severe signal loss when navigating over mountains.
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/UTAT/RelayPCB.png" alt="Relay PCB" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/UTAT/RelayPCB.png" alt="Relay PCB" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 8px; color: #666;">Figure 1: Relay station PCB</figcaption>
     </figure>
 </div>

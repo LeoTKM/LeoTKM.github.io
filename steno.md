@@ -16,7 +16,7 @@ layout: default
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/Steno/StenoPhysical.jpeg" alt="PCB" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/Steno/StenoPhysical.jpeg" alt="PCB" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 8px; color: #666;">Figure 1: Assembled PCB</figcaption>
     </figure>
 </div>

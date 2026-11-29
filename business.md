@@ -25,7 +25,7 @@ Version one was brought up and an LED blinking test was successfully run. Howeve
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/BusinessCard/BusinessV3.jpg" alt="Business card V2 PCB" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/BusinessCard/BusinessV3.jpg" alt="Business card V2 PCB" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 8px; color: #666;">Figure 1: Version 2 PCB</figcaption>
     </figure>
 </div>
@@ -37,7 +37,7 @@ This was my first PCB.
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/BusinessCard/BusinessReal.jpeg" alt="Business card V1 PCB" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/BusinessCard/BusinessReal.jpeg" alt="Business card V1 PCB" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 8px; color: #666;">Figure 2: Version 1 PCB</figcaption>
     </figure>
 </div>

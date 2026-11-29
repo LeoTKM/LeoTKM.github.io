@@ -26,8 +26,8 @@ layout: default
     .globe-wrap {
         position: relative;
         flex-shrink: 0;
-        width: 300px;
-        height: 300px;
+        width: 372px;
+        height: 372px;
         border-radius: 10px;
         overflow: hidden;
         cursor: grab;
@@ -36,10 +36,10 @@ layout: default
         touch-action: none;
     }
     .globe-wrap.dragging { cursor: grabbing; }
-    .globe-wrap canvas { display: none; width: 300px; height: 300px; }
+    .globe-wrap canvas { display: none; width: 372px; height: 372px; }
     .globe-wrap.ready canvas { display: block; }
     .globe-wrap.ready .globe-fallback { display: none; }
-    .globe-fallback { width: 300px; height: 300px; border-radius: 10px; }
+    .globe-fallback { width: 372px; height: 372px; border-radius: 10px; }
     .globe-label {
         position: absolute;
         left: 50%;
@@ -79,7 +79,7 @@ layout: default
 <div style="display: flex;">
 <div class="globe-wrap" id="globe-wrap">
     <img class="globe-fallback" src="/assets/img/Map.png" alt="Map">
-    <canvas id="globe" width="300" height="300"></canvas>
+    <canvas id="globe" width="372" height="372"></canvas>
     <div class="globe-hint" id="globe-hint">drag me</div>
     <div class="globe-label" id="globe-label"></div>
 </div>
@@ -102,7 +102,7 @@ During the summer of 2026, I worked as a researcher at the <i><a href="https://r
   var label = document.getElementById('globe-label');
   var hint = document.getElementById('globe-hint');
   if (!window.d3 || !window.topojson) return; // keep the fallback image
-  var SIZE = 300, R = 135;
+  var SIZE = 372, R = 167;
   var BLUE = 'rgb(53, 119, 178)', GOLD = 'rgb(197, 153, 31)', ORANGE = 'orange';
   var HOME = [-79.38, 43.65]; // Toronto
   var HOME_ROT = [-HOME[0], -HOME[1] + 15, 0];

@@ -11,6 +11,8 @@
     <style>
       /* show the whole site at 90% on desktop (same as Cmd + - once); phones keep normal size */
       @media screen and (min-width: 961px) { html { zoom: 0.9; } }
+      /* same page width on every page, so the sidebar never moves (content 620px + sidebar 270px + gap 90px) */
+      @media screen and (min-width: 1100px) { html .wrapper { width: 980px; } html section { width: 620px; } }
     </style>
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
     <!--[if lt IE 9]>
@@ -86,6 +88,11 @@
           /* same width as the nav buttons (65% + padding + border) so the wheel sits centred under them */
           .skill-wheel { width: calc(65% + 26px); max-width: 230px; margin-top: 60px; }
           .skill-wheel svg { display: block; width: 96%; height: auto; margin: 0 auto; overflow: visible; }
+          /* wider experience cards: extra width goes to the text, pictures keep their size */
+          section > div > div { width: 100%; box-sizing: border-box; }
+          section > div > div[style*="height: 220px"] { height: 224px !important; }
+          section > div > div[style*="height: 220px"] > a { width: auto !important; flex: 1 1 auto; }
+          section > div > div[style*="height: 220px"] > div { width: 246px !important; flex: 0 0 246px; box-sizing: border-box; }
           section > div > div { transition: opacity .2s ease; }
           section > div > div.skill-faded { opacity: .2; }
           /* each slice slides outward along its own angle (--dx/--dy set in the script) */
@@ -245,5 +252,28 @@
 
 
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    <script>
+    // The page is shown at 90% (html zoom) on desktop. Safari draws its video controls
+    // without that zoom, so their dark overlay ends up the wrong size. Give each video
+    // zoom 1/0.9 (so it's back at 100% inside); fixed px widths shrink by 0.9 to keep the
+    // same size on screen.
+    (function () {
+      var Z = 0.9, mq = window.matchMedia("(min-width: 961px)");
+      function fix() {
+        Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) {
+          if (v.dataset.w === undefined) v.dataset.w = v.style.width || "";
+          var w = v.dataset.w, m = w.match(/^([\d.]+)px$/);  // % widths already follow the column
+          if (mq.matches) {
+            v.style.zoom = (1 / Z).toFixed(4);
+            if (m) v.style.width = (parseFloat(m[1]) * Z) + "px";
+          } else {
+            v.style.zoom = ""; v.style.width = w;
+          }
+        });
+      }
+      fix();
+      if (mq.addEventListener) mq.addEventListener("change", fix); else mq.addListener(fix);
+    })();
+    </script>
   </body>
 </html>

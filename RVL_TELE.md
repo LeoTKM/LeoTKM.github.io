@@ -20,7 +20,7 @@ layout: default
 The completed system serves as a pair of leader arms currently used in an ongoing lab research project to teleoperate a dual-arm Flexiv Rizon 4S system for force data collection. 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <img src="/assets/img/RVL/Teleop.png" alt="TrackerSchematic" style="width: 540px; border-radius: 10px;">
+        <img src="/assets/img/RVL/Teleop.png" alt="TrackerSchematic" style="width: 100%; border-radius: 10px;">
         <figcaption style="margin-top: 8px; color: #666;">Figure 1: The teleoperation arm. The actual assembled arms are made of pink and black ABS, which might be a little too much for this page.</figcaption>
     </figure>
 </div>
@@ -36,7 +36,7 @@ I’m grateful to my older colleague James for his help with integration and tro
 
 <div style="margin-top:20px; text-align: center;">
     <figure style="margin: 0;">
-        <video style="border-radius: 10px; width: 540px" controls>
+        <video style="border-radius: 10px; width: 100%" controls>
         <source src="/assets/img/RVL/replug_success.mp4" type="video/mp4">
         Your browser does not support the video tag.
         </video>
